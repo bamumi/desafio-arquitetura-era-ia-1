@@ -15,9 +15,31 @@ services:
       app:
         condition: service_healthy
 
+  gateway:
+    build: ./gateway
+    ports:
+      - "8070:8070"
+    volumes:
+      - ./gateway:/srv/settings:ro
+    environment:
+      GATEWAY_CONFIG: /srv/settings/config.json
+      GATEWAY_KEY: ${GATEWAY_KEY:-helpdesk-local}
+      FAKE_OPENAI_KEY: ${FAKE_OPENAI_KEY}
+      FAKE_ANTHROPIC_KEY: ${FAKE_ANTHROPIC_KEY}
+    depends_on:
+      provider-fake:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8070/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
   app:
     build: ./app
-    env_file: .env
+    environment:
+      GATEWAY_URL: http://gateway:8070
+      GATEWAY_KEY: ${GATEWAY_KEY:-helpdesk-local}
     volumes:
       - ./data:/data:ro
     healthcheck:
@@ -26,5 +48,5 @@ services:
       timeout: 3s
       retries: 20
     depends_on:
-      provider-fake:
+      gateway:
         condition: service_healthy

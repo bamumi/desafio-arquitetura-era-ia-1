@@ -1,0 +1,85 @@
+{
+  "providers": {
+    "openai": {
+      "url": "http://provider-fake:8090/openai/v1/chat/completions",
+      "key_env": "FAKE_OPENAI_KEY"
+    },
+    "anthropic": {
+      "url": "http://provider-fake:8090/anthropic/v1/messages",
+      "key_env": "FAKE_ANTHROPIC_KEY"
+    }
+  },
+  "prices_nano_usd_per_token": {
+    "gpt-fake-large": [
+      2500,
+      10000
+    ],
+    "gpt-fake-mini": [
+      150,
+      600
+    ],
+    "claude-fake-large": [
+      3000,
+      15000
+    ],
+    "claude-fake-mini": [
+      800,
+      4000
+    ]
+  },
+  "keys": [
+    {
+      "env": "GATEWAY_KEY"
+    }
+  ],
+  "capabilities": {
+    "classification": {
+      "timeout_s": 28,
+      "backoff_s": 0.2,
+      "max_tokens": 128,
+      "routes": [
+        {
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "attempts": 1
+        }
+      ]
+    },
+    "suggestion": {
+      "timeout_s": 28,
+      "backoff_s": 0.2,
+      "max_tokens": 2000,
+      "routes": [
+        {
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "attempts": 1
+        }
+      ]
+    },
+    "topics": {
+      "timeout_s": 28,
+      "backoff_s": 0.2,
+      "max_tokens": 2000,
+      "routes": [
+        {
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "attempts": 1
+        }
+      ]
+    },
+    "extraction": {
+      "timeout_s": 28,
+      "backoff_s": 0.2,
+      "max_tokens": 256,
+      "routes": [
+        {
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "attempts": 1
+        }
+      ]
+    }
+  }
+}

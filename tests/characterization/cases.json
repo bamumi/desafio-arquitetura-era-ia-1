@@ -1,0 +1,281 @@
+[
+  {
+    "id": "classification_ok",
+    "route": "/tickets/classification",
+    "input": {
+      "ticket_id": "TK-00042",
+      "text": "Meu pedido #481516 de fone de ouvido bluetooth não chegou e está atrasado. Preciso de retorno urgente."
+    },
+    "status": 200,
+    "output": {
+      "ticket_id": "TK-00042",
+      "category": "delivery",
+      "priority": "high"
+    }
+  },
+  {
+    "id": "classification_invalid",
+    "route": "/tickets/classification",
+    "input": {
+      "ticket_id": "TK-00042",
+      "text": ""
+    },
+    "status": 422,
+    "output": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "text"
+          ],
+          "msg": "String should have at least 1 character",
+          "input": "",
+          "ctx": {
+            "min_length": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "reply_suggestion_ok",
+    "route": "/tickets/reply-suggestion",
+    "input": {
+      "ticket_id": "TK-00042",
+      "text": "Meu pedido #481516 de fone de ouvido bluetooth não chegou e está atrasado. Preciso de retorno urgente."
+    },
+    "status": 200,
+    "output": {
+      "ticket_id": "TK-00042",
+      "suggestion": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido.\n\nCaso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nSe preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nJá abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nO prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nAssim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+    }
+  },
+  {
+    "id": "reply_suggestion_invalid",
+    "route": "/tickets/reply-suggestion",
+    "input": {
+      "ticket_id": "TK-00042",
+      "text": ""
+    },
+    "status": 422,
+    "output": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "text"
+          ],
+          "msg": "String should have at least 1 character",
+          "input": "",
+          "ctx": {
+            "min_length": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "extraction_ok",
+    "route": "/tickets/extraction",
+    "input": {
+      "ticket_id": "TK-00042",
+      "text": "Meu pedido #481516 de fone de ouvido bluetooth não chegou e está atrasado. Preciso de retorno urgente."
+    },
+    "status": 200,
+    "output": {
+      "ticket_id": "TK-00042",
+      "order_number": "#481516",
+      "product": "fone de ouvido bluetooth"
+    }
+  },
+  {
+    "id": "extraction_invalid",
+    "route": "/tickets/extraction",
+    "input": {
+      "ticket_id": "TK-00042",
+      "text": ""
+    },
+    "status": 422,
+    "output": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "text"
+          ],
+          "msg": "String should have at least 1 character",
+          "input": "",
+          "ctx": {
+            "min_length": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "topics_ok",
+    "route": "/reports/topics",
+    "input": {
+      "start": "2026-08-31",
+      "end": "2026-08-31"
+    },
+    "status": 200,
+    "output": {
+      "start": "2026-08-31",
+      "end": "2026-08-31",
+      "total_tickets": 155,
+      "topics": [
+        {
+          "topic": "Atraso na entrega",
+          "count": 22,
+          "examples": [
+            "TK-04847",
+            "TK-04848",
+            "TK-04860"
+          ]
+        },
+        {
+          "topic": "Arrependimento de compra",
+          "count": 15,
+          "examples": [
+            "TK-04886",
+            "TK-04891",
+            "TK-04895"
+          ]
+        },
+        {
+          "topic": "Problema com boleto",
+          "count": 14,
+          "examples": [
+            "TK-04868",
+            "TK-04894",
+            "TK-04903"
+          ]
+        },
+        {
+          "topic": "Pedido extraviado",
+          "count": 13,
+          "examples": [
+            "TK-04867",
+            "TK-04876",
+            "TK-04878"
+          ]
+        },
+        {
+          "topic": "Produto danificado",
+          "count": 13,
+          "examples": [
+            "TK-04852",
+            "TK-04856",
+            "TK-04859"
+          ]
+        },
+        {
+          "topic": "Produto não liga",
+          "count": 13,
+          "examples": [
+            "TK-04855",
+            "TK-04866",
+            "TK-04869"
+          ]
+        },
+        {
+          "topic": "Troca por tamanho",
+          "count": 11,
+          "examples": [
+            "TK-04849",
+            "TK-04875",
+            "TK-04887"
+          ]
+        },
+        {
+          "topic": "Cobrança duplicada",
+          "count": 10,
+          "examples": [
+            "TK-04851",
+            "TK-04854",
+            "TK-04857"
+          ]
+        },
+        {
+          "topic": "Problema no rastreio",
+          "count": 10,
+          "examples": [
+            "TK-04846",
+            "TK-04877",
+            "TK-04881"
+          ]
+        },
+        {
+          "topic": "Defeito de fabricação",
+          "count": 9,
+          "examples": [
+            "TK-04880",
+            "TK-04892",
+            "TK-04934"
+          ]
+        },
+        {
+          "topic": "Acesso à conta",
+          "count": 6,
+          "examples": [
+            "TK-04850",
+            "TK-04874",
+            "TK-04889"
+          ]
+        },
+        {
+          "topic": "Estorno pendente",
+          "count": 6,
+          "examples": [
+            "TK-04858",
+            "TK-04865",
+            "TK-04896"
+          ]
+        },
+        {
+          "topic": "Outros assuntos",
+          "count": 5,
+          "examples": [
+            "TK-04853",
+            "TK-04888",
+            "TK-04939"
+          ]
+        },
+        {
+          "topic": "Pix não reconhecido",
+          "count": 5,
+          "examples": [
+            "TK-04863",
+            "TK-04879",
+            "TK-04904"
+          ]
+        },
+        {
+          "topic": "Cupom de desconto",
+          "count": 3,
+          "examples": [
+            "TK-04944",
+            "TK-04954",
+            "TK-04961"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "topics_invalid",
+    "route": "/reports/topics",
+    "input": {
+      "start": "2026-08-31",
+      "end": "2026-08-01"
+    },
+    "status": 422,
+    "output": {
+      "detail": "A data inicial é posterior à data final"
+    }
+  }
+]

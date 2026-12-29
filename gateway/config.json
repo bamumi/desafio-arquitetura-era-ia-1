@@ -30,53 +30,97 @@
   "keys": [
     {
       "env": "GATEWAY_KEY"
+    },
+    {
+      "env": "GATEWAY_BUDGET_KEY",
+      "budget_nano_usd": 500000
+    },
+    {
+      "env": "GATEWAY_RATE_KEY",
+      "requests_per_window": 1,
+      "window_s": 60
     }
   ],
   "capabilities": {
     "classification": {
-      "timeout_s": 28,
+      "timeout_s": 2.7,
       "backoff_s": 0.2,
       "max_tokens": 128,
       "routes": [
         {
           "provider": "openai",
           "model": "gpt-fake-large",
+          "attempts": 2
+        },
+        {
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "attempts": 1
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-fake-mini",
           "attempts": 1
         }
       ]
     },
     "suggestion": {
-      "timeout_s": 28,
+      "timeout_s": 3.0,
       "backoff_s": 0.2,
       "max_tokens": 2000,
       "routes": [
         {
           "provider": "anthropic",
           "model": "claude-fake-large",
+          "attempts": 2
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "attempts": 1
+        },
+        {
+          "provider": "anthropic",
+          "model": "claude-fake-mini",
           "attempts": 1
         }
       ]
     },
     "topics": {
-      "timeout_s": 28,
+      "timeout_s": 12.5,
       "backoff_s": 0.2,
       "max_tokens": 2000,
       "routes": [
         {
           "provider": "anthropic",
           "model": "claude-fake-large",
+          "attempts": 2
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "attempts": 1
+        },
+        {
+          "provider": "anthropic",
+          "model": "claude-fake-mini",
           "attempts": 1
         }
       ]
     },
     "extraction": {
-      "timeout_s": 28,
+      "timeout_s": 2.7,
       "backoff_s": 0.2,
       "max_tokens": 256,
       "routes": [
         {
           "provider": "openai",
           "model": "gpt-fake-large",
+          "attempts": 2
+        },
+        {
+          "provider": "anthropic",
+          "model": "claude-fake-large",
           "attempts": 1
         }
       ]

@@ -1,0 +1,40 @@
+name: Verificação da fase 310
+on: [push, pull_request]
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [main, v1-coupled, v2-decoupled]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Selecionar o marco
+        run: |
+          case "${{ matrix.target }}" in v*) git checkout "${{ matrix.target }}" ;; esac
+          cp .env.example .env
+          docker compose up -d --build --wait
+          curl -fsS http://localhost:8000/health
+      - name: Conferir comportamento e métricas
+        run: |
+          case "${{ matrix.target }}" in
+            v*) python tests/characterization/check.py ;;
+            *)
+              python tests/acceptance.py
+              python -m unittest discover -s metrics -v
+              git diff --exit-code v1-coupled v2-decoupled -- tests/characterization
+              git diff --exit-code v1-coupled -- data/ provider-fake/ edge/
+              git diff --exit-code "$(git rev-list --max-parents=0 v1-coupled)" v1-coupled -- app/
+              git worktree add /tmp/phase310-v1 v1-coupled
+              python metrics/measure.py /tmp/phase310-v1/app/helpdesk v1-coupled
+              git diff --exit-code -- metrics/results/v1-coupled.csv
+              ;;
+          esac
+      - name: Logs em falha
+        if: failure()
+        run: docker compose logs --tail 40
+      - name: Encerrar somente o laboratório
+        if: always()
+        run: docker compose down

@@ -18,11 +18,13 @@ services:
   gateway:
     build: ./gateway
     ports:
-      - "8070:8070"
+      - "127.0.0.1:8070:8070"
     volumes:
       - ./gateway:/srv/settings:ro
     environment:
       GATEWAY_CONFIG: /srv/settings/config.json
+      GATEWAY_RATE_KEY: ${GATEWAY_RATE_KEY:-helpdesk-rate-local}
+      GATEWAY_BUDGET_KEY: ${GATEWAY_BUDGET_KEY:-helpdesk-budget-local}
       GATEWAY_KEY: ${GATEWAY_KEY:-helpdesk-local}
       FAKE_OPENAI_KEY: ${FAKE_OPENAI_KEY}
       FAKE_ANTHROPIC_KEY: ${FAKE_ANTHROPIC_KEY}

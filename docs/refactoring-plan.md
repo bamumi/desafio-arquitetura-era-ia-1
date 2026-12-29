@@ -15,7 +15,7 @@ Caracterização HTTP idêntica nas duas tags; nenhum modelo ou credencial físi
 
 ## Piloto e revisão
 
-O piloto isolou a classificação, substituindo dependências de configuração e SDK por uma porta de modelo; o restante da v1 ficou intacto na cópia de medição. Os CSVs v1 e piloto registram a mudança nas arestas. O piloto mostrou que reduzir dependências concretas não garante redução de D em toda feature; com um único consumidor, a classificação perde uma aresta de saída. A revisão do plano remove a meta de reduzir D individualmente: passa a exigir que as dependências remanescentes sejam justificadas e que nenhum componente ativo entre na zona de dor.
+O piloto isolou a classificação, substituindo dependências de configuração e SDK por uma porta de modelo; o restante da v1 ficou intacto na cópia de medição. Na classificação: Ca 1→1, Ce 3→2, I 0,75→0,67, A 0→0, D 0,25→0,33. A dependência em nomes físicos saiu da feature. Os CSVs v1 e piloto registram a mudança nas arestas. O piloto mostrou que reduzir dependências concretas não garante redução de D em toda feature; com um único consumidor, a classificação perde uma aresta de saída. A revisão do plano remove a meta de reduzir D individualmente: passa a exigir que as dependências remanescentes sejam justificadas e que nenhum componente ativo entre na zona de dor.
 
 ## Handoff
 

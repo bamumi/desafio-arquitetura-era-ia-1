@@ -1,0 +1,223 @@
+{
+  "kind": "SUPPLEMENTAL: real unmodified application and fake provider, with process-local configuration for addressing; nginx 1.26.3 and the original edge configuration (only port and upstream address substituted); not Docker Compose",
+  "utc": "2026-12-29T21:22:44.623185+00:00",
+  "classification": {
+    "status": 200,
+    "headers_s": 1.084,
+    "total_s": 1.084,
+    "body": {
+      "ticket_id": "TK-00042",
+      "category": "delivery",
+      "priority": "high"
+    }
+  },
+  "suggestion": {
+    "status": 200,
+    "headers_s": 15.956,
+    "total_s": 15.956,
+    "body": {
+      "ticket_id": "TK-00042",
+      "suggestion": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido.\n\nCaso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nSe preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nJá abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nO prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nAssim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+    }
+  },
+  "extraction": {
+    "status": 200,
+    "headers_s": 1.233,
+    "total_s": 1.234,
+    "body": {
+      "ticket_id": "TK-00042",
+      "order_number": "#481516",
+      "product": "fone de ouvido bluetooth"
+    }
+  },
+  "normal_calls": [
+    {
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "task": "extract",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 29,
+      "output_tokens": 17,
+      "duration_ms": 1227
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "suggest",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 29,
+      "output_tokens": 606,
+      "duration_ms": 15951
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "task": "classify",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 30,
+      "output_tokens": 11,
+      "duration_ms": 1075
+    }
+  ],
+  "anthropic_down_suggestion": {
+    "status": 500,
+    "headers_s": 1.419,
+    "total_s": 1.42,
+    "body": "Internal Server Error"
+  },
+  "anthropic_down_classification": {
+    "status": 200,
+    "headers_s": 1.085,
+    "total_s": 1.085,
+    "body": {
+      "ticket_id": "TK-00042",
+      "category": "delivery",
+      "priority": "high"
+    }
+  },
+  "outage_calls": [
+    {
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "task": "classify",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 30,
+      "output_tokens": 11,
+      "duration_ms": 1076
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "suggest",
+      "stream": false,
+      "status": 500,
+      "input_tokens": 29,
+      "output_tokens": null,
+      "duration_ms": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "suggest",
+      "stream": false,
+      "status": 500,
+      "input_tokens": 29,
+      "output_tokens": null,
+      "duration_ms": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "suggest",
+      "stream": false,
+      "status": 500,
+      "input_tokens": 29,
+      "output_tokens": null,
+      "duration_ms": 0
+    }
+  ],
+  "monthly_report": {
+    "status": 504,
+    "headers_s": 30.014,
+    "total_s": 30.014,
+    "body": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.26.3</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "monthly_calls_at_edge_deadline": [
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": null,
+      "input_tokens": 6656,
+      "output_tokens": null,
+      "duration_ms": null
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 6627,
+      "output_tokens": 361,
+      "duration_ms": 9828
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 6637,
+      "output_tokens": 361,
+      "duration_ms": 9827
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 6711,
+      "output_tokens": 361,
+      "duration_ms": 9828
+    }
+  ],
+  "monthly_calls_10s_after_edge_deadline": [
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": null,
+      "input_tokens": 6644,
+      "output_tokens": null,
+      "duration_ms": null
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 6656,
+      "output_tokens": 337,
+      "duration_ms": 9227
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 6627,
+      "output_tokens": 361,
+      "duration_ms": 9828
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 6637,
+      "output_tokens": 361,
+      "duration_ms": 9827
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "stream": false,
+      "status": 200,
+      "input_tokens": 6711,
+      "output_tokens": 361,
+      "duration_ms": 9828
+    }
+  ]
+}

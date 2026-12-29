@@ -22,7 +22,7 @@ class GatewayClient:
 
     def generate(self, capability: str, task: str, content: str) -> str:
         try:
-            response = self.http.post("/generate", json=self.body(capability, task, content))
+            response = self.http.post("/generate", json=self.body(capability, task, content), timeout=50 if capability == "topics" else config.GATEWAY_TIMEOUT)
             response.raise_for_status()
             return response.json()["text"]
         except (httpx.HTTPError, ValueError, KeyError) as exc:
